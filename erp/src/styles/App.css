@@ -1,0 +1,173 @@
+.erp-app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.erp-sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  transition: width 0.3s ease;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.erp-sidebar.closed {
+  width: 70px;
+}
+
+.erp-sidebar-header {
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.erp-sidebar-header h2 {
+  font-size: 1.5em;
+  text-align: center;
+}
+
+.erp-sidebar-nav {
+  padding: 10px 0;
+}
+
+.erp-nav-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.erp-nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.erp-nav-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-left: 4px solid white;
+}
+
+.erp-nav-icon {
+  font-size: 1.3em;
+  min-width: 30px;
+}
+
+.erp-nav-label {
+  margin-left: 10px;
+}
+
+.erp-main-content {
+  flex: 1;
+  margin-left: 260px;
+  transition: margin-left 0.3s ease;
+}
+
+.erp-sidebar.closed + .erp-main-content {
+  margin-left: 70px;
+}
+
+.erp-header {
+  background: white;
+  padding: 20px 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.erp-toggle-sidebar {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+  padding: 5px 10px;
+}
+
+.erp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.erp-header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.erp-user-avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.erp-content {
+  padding: 30px;
+}
+
+.erp-dashboard .stat-cards,
+.erp-dashboard .dashboard-grid {
+  /* Reuse CRM styles */
+}
+
+.alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.alert-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid;
+}
+
+.alert-item.alert-critical {
+  background: #fee;
+  border-color: #ff4757;
+}
+
+.alert-item.alert-warning {
+  background: #fff3cd;
+  border-color: #ffc107;
+}
+
+.alert-item.alert-ok {
+  background: #d4edda;
+  border-color: #28a745;
+}
+
+.alert-icon {
+  font-size: 1.5em;
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.alert-detail {
+  color: #666;
+  font-size: 0.9em;
+}

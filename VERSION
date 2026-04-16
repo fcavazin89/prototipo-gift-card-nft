@@ -1,0 +1,26 @@
+# Version
+v0.1.0-MVP
+
+# Date
+2026-04-09
+
+# Type
+Prototype/MVP
+
+# Description
+Initial MVP prototype with core GiftyCard functionality, 
+Chainlink price monitoring, and frontend interface.
+
+# Contracts
+- GiftyCard.sol
+- EnhancedGiftyCard.sol
+- VoucherNFT.sol
+- TradingPlatform.sol
+
+# Tools
+- Hardhat: ✅
+- Foundry: ✅
+- Slither: ✅
+- Mythril: ✅
+- Chainlink: ✅
+- Frontend: ✅

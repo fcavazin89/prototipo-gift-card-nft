@@ -1,0 +1,71 @@
+.cashback-component {
+  width: 100%;
+}
+
+.cashback-component .component-header {
+  margin-bottom: 20px;
+}
+
+.cashback-component .component-header h3 {
+  color: #667eea;
+  font-size: 1.8em;
+  margin-bottom: 15px;
+}
+
+.cashback-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+  margin-top: 15px;
+}
+
+.summary-item {
+  background: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.summary-item strong {
+  display: block;
+  color: #666;
+  font-size: 0.85em;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.summary-item {
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.tier-badge {
+  display: inline-block;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.9em;
+  font-weight: 700;
+  color: #333;
+  margin-top: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cashback-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .cashback-component .component-tabs {
+    flex-direction: column;
+  }
+
+  .cashback-component .component-tab {
+    width: 100%;
+  }
+}

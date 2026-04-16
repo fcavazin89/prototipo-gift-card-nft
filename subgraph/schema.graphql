@@ -1,0 +1,112 @@
+# subgraph/schema.graphql
+# Genealogy entities for The Graph indexing
+
+type GenealogyNode @entity {
+  id: ID!                     # tokenId as ID
+  tokenId: BigInt!           
+  parentTokenId: BigInt      
+  children: [GenealogyNode!]! @derivedFrom(field: "parentTokenId")
+  siblings: [GenealogyNode!]!
+  relationshipType: RelationshipType!
+  lineageScore: BigInt!       # 0-10000
+  ancestralPoVAverage: BigInt
+  usageDiversity: Float       # 0-1
+  depth: Int!
+  metadataCID: String
+  isVerified: Boolean!
+  bondStrength: BigInt!
+  createdAt: BigInt!
+  lastUpdated: BigInt!
+  events: [GenealogyEvent!]! @derivedFrom(field: "node")
+}
+
+enum RelationshipType {
+  NONE
+  DIRECT_DESCENDANT
+  SIBLING
+  CLONE
+  MERGED
+  FORKED
+}
+
+type GenealogyEvent @entity {
+  id: ID!
+  node: GenealogyNode!
+  eventType: EventType!
+  relatedTokenId: BigInt
+  timestamp: BigInt!
+  txHash: String!
+  blockNumber: BigInt!
+}
+
+enum EventType {
+  RELATION_CREATED
+  SCORE_UPDATED
+  METADATA_UPDATED
+  VERIFICATION_CHANGED
+}
+
+type DigitalWill @entity {
+  id: ID!                     # tokenId
+  tokenId: BigInt!
+  testator: Bytes!
+  beneficiaries: [WillBeneficiary!]!
+  createdAt: BigInt!
+  lastActivity: BigInt!
+  status: WillStatus!
+  totalShare: BigInt!
+  triggeredBy: Bytes
+  executedAt: BigInt
+  executionReason: String
+}
+
+type WillBeneficiary @entity {
+  id: ID!
+  will: DigitalWill!
+  beneficiaryAddress: Bytes!
+  sharePercentage: BigInt!
+  hasClaimed: Boolean!
+  claimTimestamp: BigInt
+  identityCommitment: Bytes
+}
+
+enum WillStatus {
+  ACTIVE
+  TRIGGERED
+  EXECUTING
+  EXECUTED
+  CANCELLED
+  CONTESTED
+}
+
+type LineageScoreHistory @entity {
+  id: ID!
+  tokenId: BigInt!
+  score: BigInt!
+  previousScore: BigInt
+  reason: String
+  timestamp: BigInt!
+  blockNumber: BigInt!
+}
+
+# Analytics aggregations
+type FamilyAnalytics @entity {
+  id: ID!                     # issuer address
+  totalNFTs: Int!
+  totalGenealogyNodes: Int!
+  avgLineageScore: Float!
+  maxDepth: Int!
+  totalBeneficiaries: Int!
+  activeWills: Int!
+  executedWills: Int!
+  lastUpdated: BigInt!
+}
+
+# Queries
+# type Query {
+#   genealogyNode(tokenId: BigInt!): GenealogyNode
+#   lineage(tokenId: BigInt!, maxDepth: Int = 10): LineageResponse!
+#   searchByLineage(minDepth: Int, minLineageScore: BigInt, first: Int = 10): [GenealogyNode!]!
+#   digitalWill(tokenId: BigInt!): DigitalWill
+#   familyAnalytics(issuerAddress: Bytes!): FamilyAnalytics
+# }

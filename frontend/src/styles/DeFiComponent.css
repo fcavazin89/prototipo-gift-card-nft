@@ -1,0 +1,88 @@
+.defi-component {
+  width: 100%;
+}
+
+.defi-component .component-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+}
+
+.defi-component .component-header h3 {
+  color: #667eea;
+  font-size: 1.8em;
+  margin: 0;
+}
+
+.total-staked {
+  background: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.total-staked strong {
+  color: #333;
+  margin-right: 10px;
+}
+
+.total-staked {
+  font-size: 1.2em;
+  color: #667eea;
+  font-weight: 700;
+}
+
+.info-section {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 2px solid #e0e0e0;
+}
+
+.info-section h5 {
+  color: #667eea;
+  font-size: 1.2em;
+  margin-bottom: 15px;
+}
+
+.info-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.info-result {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  border: 2px solid #667eea;
+}
+
+.info-result p {
+  margin: 10px 0;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .defi-component .component-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .defi-component .component-tabs {
+    flex-wrap: wrap;
+  }
+
+  .defi-component .component-tab {
+    flex: 1 1 calc(33.333% - 10px);
+    min-width: 100px;
+  }
+}

@@ -1,0 +1,79 @@
+.trading-platform-component {
+  width: 100%;
+}
+
+.offers-list {
+  margin-top: 20px;
+}
+
+.offer-item {
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+.offer-item:hover {
+  border-color: #667eea;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+.offer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.offer-id {
+  font-weight: 700;
+  color: #667eea;
+  font-size: 1.1em;
+}
+
+.offer-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.offer-status.active {
+  background: #d4edda;
+  color: #155724;
+}
+
+.offer-status.inactive {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.offer-details {
+  margin-bottom: 15px;
+}
+
+.offer-details p {
+  margin: 8px 0;
+  color: #666;
+  font-size: 0.95em;
+}
+
+.offer-details strong {
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .trading-platform-component .component-tabs {
+    flex-direction: column;
+  }
+
+  .trading-platform-component .component-tab {
+    width: 100%;
+  }
+}

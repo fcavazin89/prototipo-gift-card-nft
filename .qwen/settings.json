@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir *)",
+      "Bash(mkdir *)",
+      "Bash(npm run *)",
+      "Bash(forge *)",
+      "Bash(del *)",
+      "Bash(start *)"
+    ]
+  },
+  "$version": 3
+}

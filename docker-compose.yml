@@ -1,0 +1,214 @@
+version: '3.8'
+
+services:
+  # Blockchain Node (Anvil)
+  blockchain:
+    image: ghcr.io/foundry-rs/foundry:latest
+    container_name: giftycard-blockchain
+    command: anvil --host 0.0.0.0 --port 8545 --chain-id 31337 --balance 10000
+    ports:
+      - "8545:8545"
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # Backend API Service
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: giftycard-api
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/giftycard
+      - REDIS_URL=redis://redis:6379
+      - BLOCKCHAIN_URL=http://blockchain:8545
+      - JWT_SECRET=your-secret-key-change-in-production
+      - PORT=3001
+    depends_on:
+      - postgres
+      - redis
+      - blockchain
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # CRM Frontend
+  crm-frontend:
+    build:
+      context: ./crm
+      dockerfile: Dockerfile
+    container_name: giftycard-crm
+    ports:
+      - "3002:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3001
+      - REACT_APP_BLOCKCHAIN_URL=http://localhost:8545
+      - REACT_APP_ENVIRONMENT=production
+    depends_on:
+      - api
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # ERP Frontend
+  erp-frontend:
+    build:
+      context: ./erp
+      dockerfile: Dockerfile
+    container_name: giftycard-erp
+    ports:
+      - "3003:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3001
+      - REACT_APP_BLOCKCHAIN_URL=http://localhost:8545
+      - REACT_APP_ENVIRONMENT=production
+    depends_on:
+      - api
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # GiftyCard Main Frontend
+  main-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: giftycard-main
+    ports:
+      - "3000:3000"
+    environment:
+      - REACT_APP_API_URL=http://localhost:3001
+      - REACT_APP_BLOCKCHAIN_URL=http://localhost:8545
+      - REACT_APP_CRM_URL=http://localhost:3002
+      - REACT_APP_ERP_URL=http://localhost:3003
+    depends_on:
+      - api
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: giftycard-postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=giftycard
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    container_name: giftycard-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # Monitoring - Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: giftycard-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # Monitoring - Grafana
+  grafana:
+    image: grafana/grafana:latest
+    container_name: giftycard-grafana
+    ports:
+      - "3004:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards
+    depends_on:
+      - prometheus
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # Log Aggregation - Elasticsearch
+  elasticsearch:
+    image: elasticsearch:8.10.0
+    container_name: giftycard-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch-data:/usr/share/elasticsearch/data
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # Kibana - Log Visualization
+  kibana:
+    image: kibana:8.10.0
+    container_name: giftycard-kibana
+    ports:
+      - "5601:5601"
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    depends_on:
+      - elasticsearch
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: giftycard-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - api
+      - crm-frontend
+      - erp-frontend
+      - main-frontend
+    networks:
+      - giftycard-network
+    restart: unless-stopped
+
+volumes:
+  postgres-data:
+  redis-data:
+  prometheus-data:
+  grafana-data:
+  elasticsearch-data:
+
+networks:
+  giftycard-network:
+    driver: bridge

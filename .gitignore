@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+lib/
+
+# Build outputs
+artifacts/
+cache/
+cache_forge/
+out/
+frontend/build/
+typechain-types/
+
+# Environment
+.env
+.env.local
+.env.production
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Analysis reports
+analysis/slither/
+analysis/mythril/
+
+# Temporary
+*.tmp
+*.bak
+coverage/
+
+# Foundry
+broadcast/
+
+# Not used in this prototype
+mvp-gift-card-nft-prototipo-main/
